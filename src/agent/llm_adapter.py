@@ -141,7 +141,7 @@ class LLMToolAdapter:
             self._router = Router(
                 model_list=model_list,
                 routing_strategy="simple-shuffle",
-                num_retries=2,
+                num_retries=1,
             )
             unique_models = list(dict.fromkeys(
                 e['litellm_params']['model'] for e in model_list
@@ -177,7 +177,7 @@ class LLMToolAdapter:
             self._router = Router(
                 model_list=legacy_model_list,
                 routing_strategy="simple-shuffle",
-                num_retries=2,
+                num_retries=1,
             )
             logger.info(
                 f"Agent LLM: Legacy Router initialized with {len(keys)} keys "

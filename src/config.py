@@ -913,7 +913,10 @@ class Config:
             elif anthropic_api_keys:
                 litellm_model = f'anthropic/{_anthropic_model_name}'
             elif deepseek_api_keys:
-                litellm_model = 'deepseek/deepseek-chat'
+                # Use v4-flash (cheapest tier) by default. Bare 'deepseek-chat' bills
+                # at the expensive v4-pro tier post-V4-launch — that default silently
+                # drove the 2026-05 cost blowup on deployments with no LITELLM_MODEL set.
+                litellm_model = 'deepseek/deepseek-v4-flash'
             elif openai_api_keys:
                 # For openai-compatible models, add prefix only if not already prefixed
                 if '/' not in _openai_model_name:
